@@ -42,7 +42,7 @@ public class FirstPersonController : MonoBehaviour
         transform.position += transform.forward * rawinput.y * deltaTime;
         transform.position += transform.right * rawinput.x * deltaTime;
     }
-    public void Look(Vector2 rawinput)
+    public void Look(Vector2 rawinput, float deltaTime)
     {
         rawinput.y *= sensitivity_y;
         rawinput.x *= sensitivity_x;

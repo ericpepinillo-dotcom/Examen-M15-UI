@@ -45,10 +45,18 @@ public class ObjectPicker : MonoBehaviour
     public float pickedRbDragAngular = 100;
     float pickedRbDragAngularOriginal;
 
+
+    private NewInpuySystem input;
+
     void Start()
     {
         if (cam == null)
             cam = Camera.main;
+
+        input = new NewInpuySystem();
+        input.Enable();
+
+
     }
 
     // Update is called once per frame
@@ -142,13 +150,12 @@ public class ObjectPicker : MonoBehaviour
     }
     void HandlePickingUI()
     {
-
     }
 
     void StartPickup()
     {
         if (pickedObject != null || pickableObject == null || state != PICKSTATE.AVAILABLE) return;
-        if (Input.GetMouseButtonDown(0))
+        if (input.Player.CogerItems.WasPressedThisFrame())
         {
             pickedObject = pickableObject;
             pickableObject = null;
@@ -176,7 +183,7 @@ public class ObjectPicker : MonoBehaviour
     void EndPickup()
     {
         if (pickedObject == null) return;
-        if (Input.GetMouseButtonUp(0))
+        if (input.Player.CogerItems.WasReleasedThisFrame())
         {
             pickedObject.rb.linearDamping = pickedRbDragLinearOriginal;
             pickedObject.rb.angularDamping = pickedRbDragAngularOriginal;

@@ -1,15 +1,20 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Windows;
 
 [RequireComponent(typeof(FirstPersonController))]
 public class FirstPersonController_Input : MonoBehaviour
 {
     FirstPersonController controller;
+    private NewInpuySystem input;
+
     // Start is called before the first frame update
     void Start()
     {
         controller = GetComponent<FirstPersonController>();
+        input = new NewInpuySystem();
+        input.Enable();
         //Cursor.lockState = CursorLockMode.Locked;
         //Cursor.visible = false;
     }
@@ -20,10 +25,10 @@ public class FirstPersonController_Input : MonoBehaviour
     }
     private void FixedUpdate()
     {
-        controller.Move(new Vector2(Input.GetAxis("Horizontal"), Input.GetAxis("Vertical")), Time.fixedDeltaTime);
+        controller.Move(input.Player.Movimiento.ReadValue<Vector2>(), Time.fixedDeltaTime);
     }
     private void LateUpdate()
     {
-        controller.Look(new Vector2(Input.GetAxis("Mouse X"), Input.GetAxis("Mouse Y")));
+        controller.Look(input.Player.Vista.ReadValue<Vector2>(), Time.fixedDeltaTime);
     }
 }
